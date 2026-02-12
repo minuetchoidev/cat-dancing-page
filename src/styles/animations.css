@@ -1,0 +1,557 @@
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.stage {
+  perspective: 1000px;
+  margin-bottom: 40px;
+}
+
+.cat {
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.cat:hover {
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+}
+
+/* 춤추는 애니메이션 */
+.cat.dancing {
+  animation:
+    dance-bounce 1s ease-in-out infinite,
+    dance-rotate 2s ease-in-out infinite,
+    dance-sway 1.5s ease-in-out infinite;
+}
+
+/* 점프 & 바운스 */
+@keyframes dance-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-30px) scale(1.05, 0.95);
+  }
+  50% {
+    transform: translateY(0) scale(1);
+  }
+  75% {
+    transform: translateY(-15px) scale(1.02, 0.98);
+  }
+}
+
+/* 회전 효과 */
+@keyframes dance-rotate {
+  0%, 100% {
+    transform: rotateZ(0deg);
+  }
+  25% {
+    transform: rotateZ(-5deg);
+  }
+  75% {
+    transform: rotateZ(5deg);
+  }
+}
+
+/* 좌우 흔들기 */
+@keyframes dance-sway {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  33% {
+    transform: translateX(-15px);
+  }
+  66% {
+    transform: translateX(15px);
+  }
+}
+
+/* 고급 제어 패널 */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.advanced-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+}
+
+.control-group label {
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.control-select {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.control-select:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: white;
+}
+
+.control-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+/* 버튼 스타일 */
+.control-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.control-button.primary {
+  padding: 18px 50px;
+  font-size: 20px;
+}
+
+.control-button.reset {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  padding: 12px 30px;
+  font-size: 16px;
+}
+
+.control-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.control-button.primary:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.control-button.reset:hover {
+  background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+}
+
+.control-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.control-button:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 3px;
+}
+
+/* 텍스트 스타일 */
+.title {
+  color: white;
+  font-size: 48px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 제목 떠다니는 효과 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 배경 장식 효과 */
+.dancing-cat-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 반응형 디자인 - 태블릿 */
+@media (max-width: 768px) {
+  .cat {
+    width: 180px;
+    height: 180px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .control-button {
+    padding: 12px 32px;
+    font-size: 16px;
+  }
+
+  @keyframes dance-bounce {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    25% {
+      transform: translateY(-25px) scale(1.05, 0.95);
+    }
+    50% {
+      transform: translateY(0) scale(1);
+    }
+    75% {
+      transform: translateY(-12px) scale(1.02, 0.98);
+    }
+  }
+}
+
+/* 반응형 디자인 - 모바일 */
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    padding: 15px;
+  }
+
+  .cat {
+    width: 150px;
+    height: 150px;
+  }
+
+  .stage {
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .controls-panel {
+    padding: 20px 15px;
+    gap: 15px;
+  }
+
+  .advanced-controls {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .control-group {
+    min-width: 100%;
+  }
+
+  .control-button {
+    padding: 10px 28px;
+    font-size: 15px;
+  }
+
+  .control-button.primary {
+    padding: 14px 35px;
+    font-size: 17px;
+  }
+
+  .control-button.reset {
+    padding: 10px 25px;
+    font-size: 14px;
+  }
+
+  @keyframes dance-bounce {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    25% {
+      transform: translateY(-20px) scale(1.05, 0.95);
+    }
+    50% {
+      transform: translateY(0) scale(1);
+    }
+    75% {
+      transform: translateY(-10px) scale(1.02, 0.98);
+    }
+  }
+
+  @keyframes dance-sway {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    33% {
+      transform: translateX(-10px);
+    }
+    66% {
+      transform: translateX(10px);
+    }
+  }
+}
+
+/* 터치 디바이스 최적화 */
+@media (hover: none) and (pointer: coarse) {
+  .control-button {
+    padding: 14px 36px;
+    font-size: 17px;
+    min-height: 48px;
+  }
+
+  .control-button:active {
+    transform: scale(0.95);
+  }
+
+  .cat:hover {
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  }
+}
+
+/* 큰 화면 최적화 */
+@media (min-width: 1200px) {
+  .cat {
+    width: 240px;
+    height: 240px;
+  }
+
+  .title {
+    font-size: 56px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+
+  @keyframes dance-bounce {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    25% {
+      transform: translateY(-35px) scale(1.05, 0.95);
+    }
+    50% {
+      transform: translateY(0) scale(1);
+    }
+    75% {
+      transform: translateY(-18px) scale(1.02, 0.98);
+    }
+  }
+
+  @keyframes dance-sway {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    33% {
+      transform: translateX(-20px);
+    }
+    66% {
+      transform: translateX(20px);
+    }
+  }
+}
+
+/* ====== 고급 제어 기능 ====== */
+
+/* 크기 조절 */
+.cat.size-small {
+  width: 150px;
+  height: 150px;
+}
+
+.cat.size-large {
+  width: 280px;
+  height: 280px;
+}
+
+/* 속도 조절 */
+.cat.speed-slow.dancing,
+.cat.speed-slow.dance-spin,
+.cat.speed-slow.dance-jump,
+.cat.speed-slow.dance-shake,
+.cat.speed-slow.dance-wave {
+  animation-duration: 3s, 4s, 3.5s !important;
+}
+
+.cat.speed-fast.dancing,
+.cat.speed-fast.dance-spin,
+.cat.speed-fast.dance-jump,
+.cat.speed-fast.dance-shake,
+.cat.speed-fast.dance-wave {
+  animation-duration: 0.5s, 0.8s, 0.6s !important;
+}
+
+/* 춤 스타일: 빙글빙글 */
+.cat.dance-spin {
+  animation: spin-rotate 2s linear infinite;
+}
+
+@keyframes spin-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 춤 스타일: 점프 */
+.cat.dance-jump {
+  animation: jump-high 1s ease-in-out infinite;
+}
+
+@keyframes jump-high {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(-50px) scaleY(1.1);
+  }
+  50% {
+    transform: translateY(-60px) scaleY(0.9);
+  }
+  70% {
+    transform: translateY(-50px) scaleY(1.1);
+  }
+}
+
+/* 춤 스타일: 흔들기 */
+.cat.dance-shake {
+  animation: shake-crazy 0.5s ease-in-out infinite;
+}
+
+@keyframes shake-crazy {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  10% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  20% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  30% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  40% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  50% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  60% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  70% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+  80% {
+    transform: translateX(10px) rotate(5deg);
+  }
+  90% {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+}
+
+/* 춤 스타일: 웨이브 */
+.cat.dance-wave {
+  animation: wave-motion 2s ease-in-out infinite;
+}
+
+@keyframes wave-motion {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  25% {
+    transform: translateY(-20px) scaleX(1.1) scaleY(0.9) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(0) scaleX(0.9) scaleY(1.1) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-20px) scaleX(1.1) scaleY(0.9) rotate(10deg);
+  }
+}
+
+/* 속도 조절 개별 애니메이션 */
+.cat.speed-slow.dance-spin {
+  animation-duration: 4s !important;
+}
+
+.cat.speed-fast.dance-spin {
+  animation-duration: 0.8s !important;
+}
+
+.cat.speed-slow.dance-jump {
+  animation-duration: 2s !important;
+}
+
+.cat.speed-fast.dance-jump {
+  animation-duration: 0.5s !important;
+}
+
+.cat.speed-slow.dance-shake {
+  animation-duration: 1s !important;
+}
+
+.cat.speed-fast.dance-shake {
+  animation-duration: 0.2s !important;
+}
+
+.cat.speed-slow.dance-wave {
+  animation-duration: 3s !important;
+}
+
+.cat.speed-fast.dance-wave {
+  animation-duration: 1s !important;
+}
